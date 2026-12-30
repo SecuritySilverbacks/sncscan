@@ -458,10 +458,12 @@ def main():
         if options.listfile:
             with open(options.listfile, "r") as file:
                 targetlist = file.read().replace("\n", ",")
-                targetlist = targetlist[:-1] if targetlist[-1] == ',' else targetlist
         else:
             targetlist = options.list
         for target in targetlist.split(","):
+            target = target.strip()
+            if not target:
+                continue
             if (options.format == "pretty"):
                 print(70 * "-")
             if (len(target.split("H")) > 2):
